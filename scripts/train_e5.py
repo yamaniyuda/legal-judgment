@@ -71,12 +71,12 @@ def mean_pool_and_norm(last_hidden: torch.Tensor, attention_mask: torch.Tensor) 
 
 
 @torch.no_grad()
-def encode_texts(model, tokenizer, texts: list, device: str, batch_size: int = 32) -> np.ndarray:
+def encode_texts(model, tokenizer, texts: list, device: str, batch_size: int = 32, max_length: int = MAX_LENGTH) -> np.ndarray:
     model.eval()
     embs = []
     for i in range(0, len(texts), batch_size):
         batch = texts[i : i + batch_size]
-        enc = tokenizer(batch, padding=True, truncation=True, max_length=MAX_LENGTH, return_tensors="pt").to(device)
+        enc = tokenizer(batch, padding=True, truncation=True, max_length=max_length, return_tensors="pt").to(device)
         with torch.amp.autocast("cuda", enabled=(device == "cuda")):
             out = model(**enc)
             vec = mean_pool_and_norm(out.last_hidden_state, enc["attention_mask"])
@@ -85,10 +85,18 @@ def encode_texts(model, tokenizer, texts: list, device: str, batch_size: int = 3
 
 
 @torch.no_grad()
-def evaluate_cases(model, tokenizer, cases: list, doc_ids: list, passages_prefixed: list, device: str) -> dict:
-    doc_embs = encode_texts(model, tokenizer, passages_prefixed, device)
+def evaluate_cases(
+    model,
+    tokenizer,
+    cases: list,
+    doc_ids: list,
+    passages_prefixed: list,
+    device: str,
+    max_length: int = MAX_LENGTH,
+) -> dict:
+    doc_embs = encode_texts(model, tokenizer, passages_prefixed, device, max_length=max_length)
     q_texts = [f"query: {c['query'] if 'query' in c else c['kronologi']}" for c in cases]
-    q_embs = encode_texts(model, tokenizer, q_texts, device)
+    q_embs = encode_texts(model, tokenizer, q_texts, device, max_length=max_length)
     sims = np.dot(q_embs, doc_embs.T)
 
     r3_l, r5_l, mrr_l, ndcg_l = [], [], [], []
@@ -149,18 +157,23 @@ def train_one_run(
     seed: int,
     device: str,
     save_dir: Path = None,
+    batch_size: int = BATCH_SIZE,
+    grad_accum: int = GRAD_ACCUM,
+    max_length: int = MAX_LENGTH,
+    unfreeze_embeddings: bool = False,
 ):
     set_seed(seed)
     model_source, local_only = resolve_base_e5_source()
     tokenizer = AutoTokenizer.from_pretrained(model_source, local_files_only=local_only)
     model = AutoModel.from_pretrained(model_source, local_files_only=local_only, use_kernels=False).to(device)
-    # Bekukan tabel embedding kosakata (192M param) agar AdamW muat di VRAM 4GB tanpa swap RAM
-    for param in model.embeddings.parameters():
-        param.requires_grad = False
+    if not unfreeze_embeddings:
+        # Bekukan tabel embedding kosakata (192M param) agar AdamW muat di VRAM 4GB tanpa swap RAM
+        for param in model.embeddings.parameters():
+            param.requires_grad = False
 
     pairs = build_pairs(train_rows, pasal_map)
     rng = random.Random(seed)
-    total_steps = max(1, (len(pairs) // (BATCH_SIZE * GRAD_ACCUM)) * epochs)
+    total_steps = max(1, (len(pairs) // (batch_size * grad_accum)) * epochs)
     optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=LR, weight_decay=0.01)
     scheduler = get_linear_schedule_with_warmup(optimizer, num_warmup_steps=max(1, int(0.1 * total_steps)), num_training_steps=total_steps)
     scaler = torch.amp.GradScaler("cuda", enabled=(device == "cuda"))
@@ -176,34 +189,36 @@ def train_one_run(
         steps = 0
         optimizer.zero_grad()
 
-        for step_idx, start in enumerate(range(0, len(pairs), BATCH_SIZE)):
-            batch = pairs[start : start + BATCH_SIZE]
+        for step_idx, start in enumerate(range(0, len(pairs), batch_size)):
+            batch = pairs[start : start + batch_size]
             q_texts = [b[1] for b in batch]
             p_texts = [b[2] for b in batch]
             pos_sets = [b[3] for b in batch]
             pids = [b[4] for b in batch]
 
-            enc_q = tokenizer(q_texts, padding=True, truncation=True, max_length=MAX_LENGTH, return_tensors="pt").to(device)
-            enc_p = tokenizer(p_texts, padding=True, truncation=True, max_length=MAX_LENGTH, return_tensors="pt").to(device)
+            enc_q = tokenizer(q_texts, padding=True, truncation=True, max_length=max_length, return_tensors="pt").to(device)
+            enc_p = tokenizer(p_texts, padding=True, truncation=True, max_length=max_length, return_tensors="pt").to(device)
 
             with torch.amp.autocast("cuda", enabled=(device == "cuda")):
                 q_emb = mean_pool_and_norm(model(**enc_q).last_hidden_state, enc_q["attention_mask"])
                 p_emb = mean_pool_and_norm(model(**enc_p).last_hidden_state, enc_p["attention_mask"])
                 loss = masked_in_batch_infonce_loss(q_emb, p_emb, pids, pos_sets, temperature=TEMPERATURE)
-                loss = loss / GRAD_ACCUM
+                loss = loss / grad_accum
 
             scaler.scale(loss).backward()
-            ep_loss += float(loss.item()) * GRAD_ACCUM
+            ep_loss += float(loss.item()) * grad_accum
             steps += 1
 
-            if (step_idx + 1) % GRAD_ACCUM == 0 or (start + BATCH_SIZE >= len(pairs)):
+            if (step_idx + 1) % grad_accum == 0 or (start + batch_size >= len(pairs)):
+                old_scale = scaler.get_scale()
                 scaler.step(optimizer)
                 scaler.update()
                 optimizer.zero_grad()
-                scheduler.step()
+                if scaler.get_scale() >= old_scale:
+                    scheduler.step()
 
         avg_loss = ep_loss / max(1, steps)
-        val_m = evaluate_cases(model, tokenizer, val_rows, doc_ids, passages_prefixed, device) if val_rows else {}
+        val_m = evaluate_cases(model, tokenizer, val_rows, doc_ids, passages_prefixed, device, max_length=max_length) if val_rows else {}
         peak_mb = (torch.cuda.max_memory_allocated() / (1024 ** 2)) if device == "cuda" else 0.0
         history.append({"epoch": ep, "train_loss": round(avg_loss, 4), **val_m, "peak_vram_mb": round(peak_mb, 1)})
 
@@ -219,13 +234,19 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["smoke", "cv", "final"], required=True)
     parser.add_argument("--epochs", type=int, default=4)
+    parser.add_argument("--full-gpu", action="store_true", help="Gunakan seluruh parameter + batch lebih besar (cocok untuk Colab T4 15GB VRAM)")
     args = parser.parse_args()
+
+    batch_size = 16 if args.full_gpu else BATCH_SIZE
+    grad_accum = 1 if args.full_gpu else GRAD_ACCUM
+    max_length = 384 if args.full_gpu else MAX_LENGTH
+    unfreeze_embeddings = bool(args.full_gpu)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     CHARTS_DIR.mkdir(parents=True, exist_ok=True)
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    print(f"Device: {device} ({torch.cuda.get_device_name(0) if device == 'cuda' else 'CPU'})")
+    print(f"Device: {device} ({torch.cuda.get_device_name(0) if device == 'cuda' else 'CPU'}) | full_gpu={args.full_gpu} (bs={batch_size}, max_len={max_length}, unfreeze_emb={unfreeze_embeddings})")
 
     corpus, test_cases = load_data()
     doc_ids = [c["id_pasal"] for c in corpus]
@@ -239,7 +260,12 @@ def main():
     if args.mode == "smoke":
         tr_rows, va_rows = folds[0]
         print(f"Smoke test Fold 1 (1 epoch): train={len(tr_rows)}, val={len(va_rows)}")
-        _, _, hist = train_one_run(tr_rows, va_rows, pasal_map, doc_ids, passages_prefixed, epochs=1, seed=42, device=device)
+        _, _, hist = train_one_run(
+            tr_rows, va_rows, pasal_map, doc_ids, passages_prefixed,
+            epochs=1, seed=42, device=device,
+            batch_size=batch_size, grad_accum=grad_accum,
+            max_length=max_length, unfreeze_embeddings=unfreeze_embeddings,
+        )
         print("Smoke test OK! Result:", hist[0])
         return
 
@@ -247,7 +273,12 @@ def main():
         cv_logs = []
         for f_idx, (tr_rows, va_rows) in enumerate(folds, start=1):
             print(f"\n--- Fold {f_idx}/5 (train={len(tr_rows)}, val={len(va_rows)}) ---")
-            mod, _, hist = train_one_run(tr_rows, va_rows, pasal_map, doc_ids, passages_prefixed, epochs=args.epochs, seed=42, device=device)
+            mod, _, hist = train_one_run(
+                tr_rows, va_rows, pasal_map, doc_ids, passages_prefixed,
+                epochs=args.epochs, seed=42, device=device,
+                batch_size=batch_size, grad_accum=grad_accum,
+                max_length=max_length, unfreeze_embeddings=unfreeze_embeddings,
+            )
             del mod
             if device == "cuda":
                 torch.cuda.empty_cache()
@@ -302,7 +333,12 @@ def main():
         for s in SEEDS:
             out_dir = MODELS_DIR / "finetuned" / f"e5_seed{s}"
             print(f"\nTraining final model seed={s}, epochs={args.epochs} on {len(all_rows)} cases...")
-            mod, _, hist = train_one_run(all_rows, [], pasal_map, doc_ids, passages_prefixed, epochs=args.epochs, seed=s, device=device, save_dir=out_dir)
+            mod, _, hist = train_one_run(
+                all_rows, [], pasal_map, doc_ids, passages_prefixed,
+                epochs=args.epochs, seed=s, device=device, save_dir=out_dir,
+                batch_size=batch_size, grad_accum=grad_accum,
+                max_length=max_length, unfreeze_embeddings=unfreeze_embeddings,
+            )
             del mod
             if device == "cuda":
                 torch.cuda.empty_cache()
@@ -344,7 +380,7 @@ def main():
             for s, s_dir in seed_dirs:
                 tok = AutoTokenizer.from_pretrained(str(s_dir), local_files_only=True)
                 mod = AutoModel.from_pretrained(str(s_dir), local_files_only=True).to(device)
-                res = evaluate_cases(mod, tok, subset, doc_ids, passages_prefixed, device)
+                res = evaluate_cases(mod, tok, subset, doc_ids, passages_prefixed, device, max_length=max_length)
                 ft_metrics.append(res)
                 test_rows.append({"subset": grp_name, "method": "E5_Finetuned", "seed": str(s), **{k: round(v, 4) for k, v in res.items()}})
 
