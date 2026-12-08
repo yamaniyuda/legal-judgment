@@ -54,18 +54,18 @@ def masked_in_batch_infonce_loss(
         batch_all_positives: Daftar himpunan seluruh id_pasal benar untuk tiap query (panjang B).
         temperature: Skala temperatur softmax InfoNCE.
     """
-    # Matriks kemiripan kosinus [B, B]
-    logits = torch.matmul(query_embs, passage_embs.T) / temperature
-    batch_size = logits.size(0)
+    # Hitung loss di luar autocast fp16 agar aman dari overflow saat masking -1e9
+    with torch.amp.autocast("cuda", enabled=False):
+        logits = torch.matmul(query_embs.float(), passage_embs.float().T) / temperature
+        batch_size = logits.size(0)
 
-    # Masking entri (i, j) di mana j != i tetapi passage[j] juga merupakan pasal benar untuk query[i]
-    false_neg_mask = torch.zeros((batch_size, batch_size), dtype=torch.bool, device=logits.device)
-    for i in range(batch_size):
-        pos_set_i = batch_all_positives[i]
-        for j in range(batch_size):
-            if i != j and batch_passage_ids[j] in pos_set_i:
-                false_neg_mask[i, j] = True
+        false_neg_mask = torch.zeros((batch_size, batch_size), dtype=torch.bool, device=logits.device)
+        for i in range(batch_size):
+            pos_set_i = batch_all_positives[i]
+            for j in range(batch_size):
+                if i != j and batch_passage_ids[j] in pos_set_i:
+                    false_neg_mask[i, j] = True
 
-    logits = logits.masked_fill(false_neg_mask, -1e9)
-    labels = torch.arange(batch_size, device=logits.device)
-    return F.cross_entropy(logits, labels)
+        logits = logits.masked_fill(false_neg_mask, -1e9)
+        labels = torch.arange(batch_size, device=logits.device)
+        return F.cross_entropy(logits, labels)
