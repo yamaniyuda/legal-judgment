@@ -78,7 +78,10 @@ def preprocess_and_expand(prompt: str) -> tuple[str, list[str]]:
     expanded = list(tokens)
     for tok in tokens:
         for key, syns in LEGAL_SYNONYMS.items():
-            if key in tok:
+            if re.fullmatch(
+                rf"(me|mem|men|meng|meny|pe|pem|pen|peng|peny|ber|di|ter|ke|se)?{re.escape(key)}(an|i|kan|nya|lah)?",
+                tok,
+            ):
                 expanded.extend(syns)
     # Hapus duplikat dengan mempertahankan urutan
     seen = set()
