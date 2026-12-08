@@ -22,10 +22,10 @@ from sentence_transformers import SentenceTransformer
 from torch.utils.data import DataLoader
 from transformers import AutoModel, AutoTokenizer, get_linear_schedule_with_warmup
 
-from src.config import CASES_PATH, CORPUS_PATH, DATA_DIR, E5_LOCAL_DIR, E5_MODEL_NAME, MODELS_DIR, RESULTS_DIR
+from src.config import CASES_PATH, CORPUS_PATH, DATA_DIR, E5_LOCAL_DIR, E5_MODEL_NAME, MODELS_DIR, RESULTS_DIR, RRF_K
 from src.data_loader import build_passages, load_data
 from src.metrics import compute_metrics
-from src.models import BM25Retriever, DenseE5Retriever, TFIDFRetriever
+from src.models import BM25Retriever, DenseE5Retriever, HybridRRFRetriever, TFIDFRetriever
 from src.models.e5_trainer_utils import masked_in_batch_infonce_loss
 
 DATASET_PATH = DATA_DIR / "dataset_finetune.jsonl"
@@ -85,25 +85,26 @@ def encode_texts(model, tokenizer, texts: list, device: str, batch_size: int = 3
 
 
 @torch.no_grad()
-def evaluate_cases(
+def rank_cases_dense(
     model,
     tokenizer,
     cases: list,
-    doc_ids: list,
     passages_prefixed: list,
     device: str,
     max_length: int = MAX_LENGTH,
-) -> dict:
+) -> list[list[int]]:
     doc_embs = encode_texts(model, tokenizer, passages_prefixed, device, max_length=max_length)
     q_texts = [f"query: {c['query'] if 'query' in c else c['kronologi']}" for c in cases]
     q_embs = encode_texts(model, tokenizer, q_texts, device, max_length=max_length)
     sims = np.dot(q_embs, doc_embs.T)
+    return [list(np.argsort(-sims[idx])) for idx in range(len(cases))]
 
+
+def score_rankings(rankings: list[list[int]], cases: list, doc_ids: list) -> dict:
     r3_l, r5_l, mrr_l, ndcg_l = [], [], [], []
     for idx, c in enumerate(cases):
         gt = c["id_pasal"] if "id_pasal" in c else c["ground_truth_pasal"]
-        ranked_idx = np.argsort(-sims[idx])
-        ranked_ids = [doc_ids[i] for i in ranked_idx]
+        ranked_ids = [doc_ids[i] for i in rankings[idx]]
         r3, r5, mrr, ndcg5 = compute_metrics(ranked_ids, gt)
         r3_l.append(r3)
         r5_l.append(r5)
@@ -116,6 +117,20 @@ def evaluate_cases(
         "mrr": sum(mrr_l) / n,
         "ndcg_at_5": sum(ndcg_l) / n,
     }
+
+
+@torch.no_grad()
+def evaluate_cases(
+    model,
+    tokenizer,
+    cases: list,
+    doc_ids: list,
+    passages_prefixed: list,
+    device: str,
+    max_length: int = MAX_LENGTH,
+) -> dict:
+    rankings = rank_cases_dense(model, tokenizer, cases, passages_prefixed, device, max_length=max_length)
+    return score_rankings(rankings, cases, doc_ids)
 
 
 def make_5_folds_per_perkara(rows: list, seed: int = 42) -> list:
@@ -355,43 +370,55 @@ def main():
         model_source, local_only = resolve_base_e5_source()
         e5_base = SentenceTransformer(model_source, device=device, local_files_only=local_only)
         dense_base = DenseE5Retriever(e5_base, pasal_only_texts)
+        hybrid_fuser = HybridRRFRetriever(num_docs=len(corpus), k=RRF_K)
 
-        def eval_non_ft(subset, name):
-            r3_l, r5_l, mrr_l, ndcg_l = [], [], [], []
-            for c in subset:
-                if name == "BM25":
-                    idx = bm25.rank(c["kronologi"])
-                elif name == "TFIDF_Ngram":
-                    idx = tfidf.rank(c["kronologi"])
-                else:
-                    idx = dense_base.rank(c["kronologi"])
-                r3, r5, mrr, ndcg5 = compute_metrics([doc_ids[i] for i in idx], c["ground_truth_pasal"])
-                r3_l.append(r3); r5_l.append(r5); mrr_l.append(mrr); ndcg_l.append(ndcg5)
-            n = len(subset)
-            return {"recall_at_3": sum(r3_l)/n, "recall_at_5": sum(r5_l)/n, "mrr": sum(mrr_l)/n, "ndcg_at_5": sum(ndcg_l)/n}
+        def aggregate_seeds(grp_name: str, method_prefix: str, metrics_list: list[dict]) -> list[dict]:
+            mean_row = {"subset": grp_name, "method": f"{method_prefix}_Mean3Seed", "seed": "mean"}
+            std_row = {"subset": grp_name, "method": f"{method_prefix}_Std3Seed", "seed": "std"}
+            for k in ["recall_at_3", "recall_at_5", "mrr", "ndcg_at_5"]:
+                vals = [m[k] for m in metrics_list]
+                mean_row[k] = round(float(np.mean(vals)), 4)
+                std_row[k] = round(float(np.std(vals)), 4)
+            return [mean_row, std_row]
 
         test_rows = []
         for grp_name, subset in [("Utama_Berita_65", berita_test), ("Tambahan_Simulasi_35", simulasi_test), ("Semua_100", test_cases)]:
-            for m_name in ["BM25", "TFIDF_Ngram", "E5_Asli"]:
-                res = eval_non_ft(subset, m_name)
+            bm25_ranks = [bm25.rank(c["kronologi"]) for c in subset]
+            tfidf_ranks = [tfidf.rank(c["kronologi"]) for c in subset]
+            e5_base_ranks = [dense_base.rank(c["kronologi"]) for c in subset]
+            hyb_base_ranks = [
+                hybrid_fuser.fuse([b, t, e], weights=[1.0, 1.2, 1.0], apply_cluster_boost=False)
+                for b, t, e in zip(bm25_ranks, tfidf_ranks, e5_base_ranks)
+            ]
+
+            for m_name, ranks in [
+                ("BM25", bm25_ranks),
+                ("TFIDF_Ngram", tfidf_ranks),
+                ("E5_Asli", e5_base_ranks),
+                ("Hybrid_RRF_Asli", hyb_base_ranks),
+            ]:
+                res = score_rankings(ranks, subset, doc_ids)
                 test_rows.append({"subset": grp_name, "method": m_name, "seed": "-", **{k: round(v, 4) for k, v in res.items()}})
 
             ft_metrics = []
+            hyb_ft_metrics = []
             for s, s_dir in seed_dirs:
                 tok = AutoTokenizer.from_pretrained(str(s_dir), local_files_only=True)
                 mod = AutoModel.from_pretrained(str(s_dir), local_files_only=True).to(device)
-                res = evaluate_cases(mod, tok, subset, doc_ids, passages_prefixed, device, max_length=max_length)
-                ft_metrics.append(res)
-                test_rows.append({"subset": grp_name, "method": "E5_Finetuned", "seed": str(s), **{k: round(v, 4) for k, v in res.items()}})
+                ft_ranks = rank_cases_dense(mod, tok, subset, passages_prefixed, device, max_length=max_length)
+                hyb_ft_ranks = [
+                    hybrid_fuser.fuse([b, t, e], weights=[1.0, 1.2, 1.2], apply_cluster_boost=False)
+                    for b, t, e in zip(bm25_ranks, tfidf_ranks, ft_ranks)
+                ]
+                res_ft = score_rankings(ft_ranks, subset, doc_ids)
+                res_hyb = score_rankings(hyb_ft_ranks, subset, doc_ids)
+                ft_metrics.append(res_ft)
+                hyb_ft_metrics.append(res_hyb)
+                test_rows.append({"subset": grp_name, "method": "E5_Finetuned", "seed": str(s), **{k: round(v, 4) for k, v in res_ft.items()}})
+                test_rows.append({"subset": grp_name, "method": "Hybrid_RRF_Finetuned", "seed": str(s), **{k: round(v, 4) for k, v in res_hyb.items()}})
 
-            # Rata-rata & std 3 seed
-            mean_row = {"subset": grp_name, "method": "E5_Finetuned_Mean3Seed", "seed": "mean"}
-            std_row = {"subset": grp_name, "method": "E5_Finetuned_Std3Seed", "seed": "std"}
-            for k in ["recall_at_3", "recall_at_5", "mrr", "ndcg_at_5"]:
-                vals = [m[k] for m in ft_metrics]
-                mean_row[k] = round(float(np.mean(vals)), 4)
-                std_row[k] = round(float(np.std(vals)), 4)
-            test_rows.extend([mean_row, std_row])
+            test_rows.extend(aggregate_seeds(grp_name, "E5_Finetuned", ft_metrics))
+            test_rows.extend(aggregate_seeds(grp_name, "Hybrid_RRF_Finetuned", hyb_ft_metrics))
 
         out_csv = RESULTS_DIR / "hasil_finetune_test.csv"
         with open(out_csv, "w", newline="", encoding="utf-8") as f:
@@ -406,9 +433,9 @@ def main():
 
         # Plot perbandingan utama (65 berita)
         utama = {r["method"]: r for r in test_rows if r["subset"] == "Utama_Berita_65" and r["seed"] in ("-", "mean")}
-        m_labels = ["BM25", "TFIDF_Ngram", "E5_Asli", "E5_Finetuned_Mean3Seed"]
-        short_labels = ["BM25", "TFIDF_Ngram", "E5 Asli", "E5 Fine-Tuned\n(Mean 3 Seed)"]
-        fig, ax = plt.subplots(figsize=(9, 5), dpi=150)
+        m_labels = ["BM25", "TFIDF_Ngram", "E5_Asli", "E5_Finetuned_Mean3Seed", "Hybrid_RRF_Finetuned_Mean3Seed"]
+        short_labels = ["BM25", "TFIDF_Ngram", "E5 Asli", "E5 Fine-Tuned\n(Mean 3 Seed)", "Hybrid RRF\n(BM25+TFIDF+E5 FT)"]
+        fig, ax = plt.subplots(figsize=(11, 5), dpi=150)
         x = np.arange(len(m_labels))
         w = 0.2
         for i, (mk, ml, col) in enumerate([("recall_at_3", "Recall@3", "#2563eb"), ("recall_at_5", "Recall@5", "#10b981"), ("mrr", "MRR", "#f59e0b"), ("ndcg_at_5", "NDCG@5", "#8b5cf6")]):
