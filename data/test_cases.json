@@ -1,0 +1,863 @@
+[
+  {
+    "case_id": "CASE_001",
+    "sumber_referensi": "Simulasi pola putusan tindak pidana penipuan toko daring",
+    "kronologi": "Pelaku membuat akun toko online yang menawarkan ponsel pintar dengan harga jauh di bawah pasaran. Setelah korban mentransfer uang pembayaran sebesar Rp4.500.000 ke rekening yang diberikan pelaku, pelaku mengirimkan resi pengiriman fiktif dan langsung memblokir nomor komunikasi korban tanpa pernah mengirimkan barang yang dijanjikan.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_1",
+      "KUHP_378"
+    ]
+  },
+  {
+    "case_id": "CASE_002",
+    "sumber_referensi": "Simulasi pola putusan peretasan akun media sosial & pengambilalihan akses",
+    "kronologi": "Terdakwa mengirimkan tautan situs tiruan menyerupai halaman masuk perbankan kepada korban melalui pesan singkat untuk mendapatkan nama pengguna, kata sandi, dan kode OTP. Setelah memperoleh kredensial tersebut, terdakwa masuk ke akun mobile banking korban tanpa izin dan memindahkan saldo tabungan korban ke rekening penampung.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_1",
+      "UU_ITE_30_2",
+      "UU_ITE_30_3"
+    ]
+  },
+  {
+    "case_id": "CASE_003",
+    "sumber_referensi": "Simulasi pola putusan penyalahgunaan data KTP untuk pinjaman daring",
+    "kronologi": "Pelaku mengumpulkan foto KTP dan swafoto milik puluhan warga tanpa sepengetahuan pemiliknya dari berkas lamaran kerja lama, lalu menggunakan identitas pribadi tersebut untuk mengajukan pencairan dana pada sejumlah aplikasi pinjaman daring demi keuntungan pribadi sehingga para korban ditagih utang yang tidak pernah mereka ajukan.",
+    "ground_truth_pasal": [
+      "UU_PDP_65_1",
+      "UU_PDP_65_3"
+    ]
+  },
+  {
+    "case_id": "CASE_004",
+    "sumber_referensi": "Simulasi pola putusan penyebaran data pribadi / doxing di media sosial",
+    "kronologi": "Karena perselisihan jual beli, pelaku mengunggah foto KTP, alamat rumah lengkap, dan nomor telepon pribadi korban ke grup media sosial terbuka disertai ajakan kepada warganet untuk meneror korban.",
+    "ground_truth_pasal": [
+      "UU_PDP_65_2"
+    ]
+  },
+  {
+    "case_id": "CASE_005",
+    "sumber_referensi": "Simulasi pola putusan pemerasan ancaman penyebaran foto/video pribadi",
+    "kronologi": "Pelaku mengancam akan menyebarkan rekaman video pribadi milik korban ke kontak keluarga dan media sosial apabila korban tidak mentransfer uang sejumlah Rp10.000.000 dalam waktu 24 jam.",
+    "ground_truth_pasal": [
+      "UU_ITE_27B_2"
+    ]
+  },
+  {
+    "case_id": "CASE_006",
+    "sumber_referensi": "Simulasi pola putusan pemalsuan bukti transfer digital",
+    "kronologi": "Terdakwa menyunting gambar tangkapan layar bukti transfer bank dengan mengubah nominal dan status transaksi menjadi berhasil, lalu mengirimkan file gambar hasil rekayasa tersebut kepada kasir toko agar seolah-olah pembayaran digital telah lunas.",
+    "ground_truth_pasal": [
+      "UU_ITE_35",
+      "KUHP_378"
+    ]
+  },
+  {
+    "case_id": "CASE_007",
+    "sumber_referensi": "Simulasi pola putusan promosi situs judi online",
+    "kronologi": "Pemilik akun media sosial dengan puluhan ribu pengikut secara rutin mengunggah tautan pendaftaran situs permainan taruhan daring beserta kode rujukan pada bio dan unggahan cerita harian dengan imbalan komisi mingguan dari pengelola situs taruhan.",
+    "ground_truth_pasal": [
+      "UU_ITE_27_2"
+    ]
+  },
+  {
+    "case_id": "CASE_008",
+    "sumber_referensi": "Simulasi pola putusan defacement & penghapusan data server",
+    "kronologi": "Mantan administrator sistem masuk ke peladen web perusahaan menggunakan celah akses lama tanpa izin, mengubah tampilan halaman utama situs web dengan pesan protes, serta menghapus sebagian tabel log transaksi pada basis data perusahaan.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_1",
+      "UU_ITE_32_1"
+    ]
+  },
+  {
+    "case_id": "CASE_009",
+    "sumber_referensi": "Simulasi pola putusan pencemaran nama baik di grup publik",
+    "kronologi": "Pelaku mengunggah tulisan di akun media sosial terbuka yang menuduh korban melakukan penggelapan dana kas komunitas dengan menyebut identitas korban secara jelas sehingga diketahui oleh ratusan anggota grup, padahal tuduhan tersebut tidak berdasar.",
+    "ground_truth_pasal": [
+      "UU_ITE_27A"
+    ]
+  },
+  {
+    "case_id": "CASE_010",
+    "sumber_referensi": "Simulasi pola putusan ujaran kebencian berbasis SARA",
+    "kronologi": "Terdakwa mengunggah video dan teks di platform publik yang berisi penghinaan serta ajakan untuk memusuhi dan mengusir kelompok masyarakat dari suku dan agama tertentu sehingga memicu ketegangan di lingkungan warga.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_2"
+    ]
+  },
+  {
+    "case_id": "CASE_011",
+    "sumber_referensi": "Putusan PN Jakarta Utara - Kasus Hendra Lie (https://www.antaranews.com/berita/5211181/hakim-vonis-hendra-lie-10-bulan-penjara-terkait-pencemaran-nama-baik)",
+    "kronologi": "Terdakwa pimpinan perusahaan produksi acara hiburan secara bersama-sama membuat dapat diaksesnya informasi elektronik dan dokumen elektronik yang berisi tuduhan yang menyerang kehormatan dan nama baik pihak lain sehingga diketahui oleh publik melalui sistem elektronik.",
+    "ground_truth_pasal": [
+      "UU_ITE_27A"
+    ]
+  },
+  {
+    "case_id": "CASE_012",
+    "sumber_referensi": "Putusan PN Kupang - Kasus Eks Kapolres Ngada AKBP Fajar (https://www.antaranews.com/berita/5189149/hakim-vonis-akbp-fajar-19-tahun-perjara-akibat-kasus-pedofilia)",
+    "kronologi": "Terdakwa merekam tindakan kekerasan seksual terhadap anak di bawah umur lalu mendistribusikan dan mentransmisikan konten video dan foto bermuatan melanggar kesusilaan tersebut melalui jaringan internet dan sistem elektronik.",
+    "ground_truth_pasal": [
+      "UU_ITE_27_1"
+    ]
+  },
+  {
+    "case_id": "CASE_013",
+    "sumber_referensi": "Putusan PN Surabaya - Kasus Video Kebaya Merah (https://www.antaranews.com/berita/3702531/majelis-hakim-pn-surabaya-vonis-berbeda-tiga-terdakwa-kebaya-merah)",
+    "kronologi": "Tiga terdakwa secara bersama-sama memproduksi konten video asusila dan pornografi, kemudian menyebarkan dan memperjualbelikan dokumen elektronik bermuatan melanggar kesusilaan tersebut melalui media sosial agar dapat diakses masyarakat umum.",
+    "ground_truth_pasal": [
+      "UU_ITE_27_1"
+    ]
+  },
+  {
+    "case_id": "CASE_014",
+    "sumber_referensi": "Putusan PN Medan - Kasus 15 Operator Judi Online (https://www.antaranews.com/berita/3494838/15-operator-judi-online-divonis-10-bulan-penjara)",
+    "kronologi": "Sebanyak 15 terdakwa bekerja sebagai operator situs web taruhan daring yang secara aktif mengelola transaksi deposit, melayani pemain, dan membuat dapat diaksesnya informasi elektronik bermuatan perjudian melalui jaringan internet.",
+    "ground_truth_pasal": [
+      "UU_ITE_27_2"
+    ]
+  },
+  {
+    "case_id": "CASE_015",
+    "sumber_referensi": "Pengungkapan Bareskrim Polri - Kasus Situs Agen 138 Hotel Aruss Semarang (https://www.antaranews.com/berita/4596914/bareskrim-polri-tangkap-tersangka-judol-terkait-hotel-aruss-semarang)",
+    "kronologi": "Empat tersangka mengoperasikan dan mengelola situs web perjudian daring Agen 138, mendistribusikan tautan akses permainan taruhan online kepada masyarakat, serta mengalirkan dana hasil kejahatan perjudian ke aset properti hotel.",
+    "ground_truth_pasal": [
+      "UU_ITE_27_2"
+    ]
+  },
+  {
+    "case_id": "CASE_016",
+    "sumber_referensi": "Putusan PN Jakarta Selatan / PT DKI - Kasus Hendra Kurniawan (https://www.antaranews.com/berita/3530727/pt-dki-kuatkan-putusan-pn-jaksel-terkait-vonis-hendra-kurniawan)",
+    "kronologi": "Terdakwa secara bersama-sama memerintahkan pengambilan, pemindahan, dan penghilangan rekaman CCTV elektronik di sekitar lokasi kejadian perkara penyidikan pembunuhan sehingga sistem pengawasan elektronik dan data rekaman digital tidak dapat diakses sebagaimana mestinya.",
+    "ground_truth_pasal": [
+      "UU_ITE_32_1",
+      "UU_ITE_33"
+    ]
+  },
+  {
+    "case_id": "CASE_017",
+    "sumber_referensi": "Putusan PN Jakarta Selatan - Kasus Chuck Putranto (https://www.antaranews.com/berita/3413217/chuck-putranto-divonis-satu-tahun-penjara)",
+    "kronologi": "Terdakwa secara tanpa hak melakukan tindakan terhadap perangkat DVR CCTV di kompleks perumahan yang mengakibatkan terganggunya sistem elektronik penyimpanan rekaman keamanan dan membuat sistem tersebut tidak bekerja sebagaimana mestinya dalam proses penyidikan.",
+    "ground_truth_pasal": [
+      "UU_ITE_33"
+    ]
+  },
+  {
+    "case_id": "CASE_018",
+    "sumber_referensi": "Putusan PN Jakarta Selatan - Kasus Irfan Widyanto (https://www.antaranews.com/berita/3412461/irfan-widyanto-divonis-10-bulan-penjara)",
+    "kronologi": "Terdakwa mengganti dan mengamankan unit DVR CCTV milik publik dan warga tanpa surat perintah resmi sehingga mengganggu berjalannya sistem elektronik perekaman dan menghambat akses data rekaman asli.",
+    "ground_truth_pasal": [
+      "UU_ITE_33"
+    ]
+  },
+  {
+    "case_id": "CASE_019",
+    "sumber_referensi": "Putusan PN Jepara - Kasus Daniel Frits Maurits Tangkilisan (https://www.antaranews.com/berita/4045293/pn-jepara-vonis-7-bulan-penjara-aktivis-lingkungan-karimunjawa)",
+    "kronologi": "Terdakwa mengunggah komentar pada akun media sosialnya mengenai polemik tambak di Karimunjawa yang dinilai menghasut serta menimbulkan rasa kebencian atau permusuhan terhadap kelompok masyarakat tertentu.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_2"
+    ]
+  },
+  {
+    "case_id": "CASE_020",
+    "sumber_referensi": "Putusan PN Bale Bandung / PT Bandung - Kasus Doni Salmanan (https://www.antaranews.com/berita/3407466/hukuman-doni-salmanan-diperberat-dari-4-tahun-jadi-8-tahun-penjara)",
+    "kronologi": "Terdakwa menyebarkan konten promosi investasi opsi biner Quotex melalui media sosial dengan menyampaikan informasi bohong dan menyesatkan seolah-olah selalu menghasilkan keuntungan besar, sehingga banyak konsumen transaksi elektronik mengalami kerugian materiel miliaran rupiah.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_1"
+    ]
+  },
+  {
+    "case_id": "CASE_021",
+    "sumber_referensi": "Putusan PN Bandung - Kasus Buni Yani (https://www.antaranews.com/berita/664760/buni-yani-divonis-satu-tahun-enam-bulan-penjara)",
+    "kronologi": "Terdakwa mengunduh rekaman video pidato pejabat publik lalu memotong, mengubah, dan mengurangi durasi serta mentranskrip ulang secara tidak utuh dan mengunggahnya ke media sosial tanpa hak atas dokumen elektronik tersebut.",
+    "ground_truth_pasal": [
+      "UU_ITE_32_1"
+    ]
+  },
+  {
+    "case_id": "CASE_022",
+    "sumber_referensi": "Putusan PN Jombang - Kasus Mantan ASN BRIN Andi Pangerang Hasanuddin (https://www.antaranews.com/berita/3734496/majelis-hakim-vonis-mantan-asn-brin-satu-tahun-penjara)",
+    "kronologi": "Terdakwa menuliskan komentar di media sosial yang berisi ancaman pembunuhan secara pribadi dan informasi yang menimbulkan rasa kebencian serta permusuhan antar kelompok masyarakat berdasarkan agama dan golongan.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_2",
+      "UU_ITE_29"
+    ]
+  },
+  {
+    "case_id": "CASE_023",
+    "sumber_referensi": "Putusan PN Medan - Kasus Rudi Simamora (https://www.antaranews.com/berita/3411261/pn-medan-vonis-satu-tahun-penghina-agama)",
+    "kronologi": "Terdakwa membuat dan menyebarkan konten video melalui kanal YouTube yang berisi penghinaan terhadap agama tertentu sehingga menimbulkan rasa kebencian dan permusuhan berbasis suku, agama, ras, dan antargolongan di ruang publik.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_2"
+    ]
+  },
+  {
+    "case_id": "CASE_024",
+    "sumber_referensi": "Putusan PN Jakarta Pusat - Kasus Jerinx SID vs Adam Deni (https://www.antaranews.com/berita/2724073/jerinx-divonis-hukuman-satu-tahun-penjara)",
+    "kronologi": "Terdakwa mengirimkan pesan elektronik dan melakukan panggilan telepon bernada ancaman kekerasan dan menakut-nakuti secara langsung kepada korban karena perselisihan tuduhan penghapusan akun media sosial.",
+    "ground_truth_pasal": [
+      "UU_ITE_29"
+    ]
+  },
+  {
+    "case_id": "CASE_025",
+    "sumber_referensi": "Putusan PN Surabaya - Kasus Ahmad Dhani Prasetyo (https://www.antaranews.com/berita/909828/ahmad-dhani-divonis-satu-tahun-penjara)",
+    "kronologi": "Terdakwa merekam dan mengunggah vlog di media sosial yang berisi pernyataan menyerang kehormatan dan melontarkan kata-kata penghinaan kepada sekelompok pelapor hingga diketahui secara luas oleh publik.",
+    "ground_truth_pasal": [
+      "UU_ITE_27A"
+    ]
+  },
+  {
+    "case_id": "CASE_026",
+    "sumber_referensi": "Penahanan Polda Metro Jaya - Kasus 9 Tersangka Konten Hoaks Provokasi Demo (https://www.antaranews.com/berita/5684779/polda-metro-tahan-sembilan-tersangka-konten-hoaks-provokasi-demo)",
+    "kronologi": "Sembilan tersangka mengelola sepuluh akun media sosial untuk memanipulasi, mengubah, dan memalsukan konten dokumen elektronik berupa informasi kerusuhan serta menyebarkannya agar dianggap sebagai kejadian otentik demi memprovokasi aksi massa.",
+    "ground_truth_pasal": [
+      "UU_ITE_32_1",
+      "UU_ITE_35"
+    ]
+  },
+  {
+    "case_id": "CASE_027",
+    "sumber_referensi": "Pengungkapan Bareskrim Polri - Kasus Pembobolan Rekening Dormant Bank Rp204 Miliar (https://www.antaranews.com/berita/5133189/polri-bongkar-kasus-pembobolan-rekening-dormant-bank-senilai-rp204-m)",
+    "kronologi": "Sindikat pembobol bank yang melibatkan oknum pegawai cabang melakukan akses ilegal ke sistem perbankan untuk membobol rekening pasif nasabah tanpa izin dan memindahkan dana sebesar Rp204 miliar ke rekening penampung.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_1"
+    ]
+  },
+  {
+    "case_id": "CASE_028",
+    "sumber_referensi": "Kerjasama Polri dan Kepolisian Jepang - Kasus Peretas Kartu Kredit (https://www.antaranews.com/berita/3671613/polri-polisi-jepang-ungkap-kejahatan-siber-peretas-kartu-kredit)",
+    "kronologi": "Dua pelaku menggunakan perangkat peretasan untuk mengakses sistem secara ilegal, mencuri dan memindahkan data kartu kredit delapan warga negara asing, lalu memalsukan identitas transaksi elektronik untuk berbelanja di marketplace.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_1",
+      "UU_ITE_32_1",
+      "UU_ITE_35"
+    ]
+  },
+  {
+    "case_id": "CASE_029",
+    "sumber_referensi": "Pengungkapan Bareskrim Polri - Kasus Sindikat Modifikasi APK dan Link Phishing (https://www.antaranews.com/berita/3356436/bareskrim-polri-ungkap-sindikat-modifikasi-apk-dan-link-phishing)",
+    "kronologi": "Sindikat beranggotakan 13 tersangka merancang dan mendistribusikan aplikasi Android APK modifikasi serta tautan phishing untuk memfasilitasi akses ilegal ke ponsel korban, mencuri kode OTP, dan menguras saldo rekening 483 korban senilai Rp12 miliar.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_1",
+      "UU_ITE_32_1",
+      "UU_ITE_34_1",
+      "UU_ITE_28_1"
+    ]
+  },
+  {
+    "case_id": "CASE_030",
+    "sumber_referensi": "Penyelidikan Polda Metro Jaya - Kasus Peretasan WhatsApp Ravio Patra (https://www.antaranews.com/berita/1451500/polda-metro-jaya-selidiki-laporan-peretasan-whatapp-ravio-patra)",
+    "kronologi": "Pelaku membobol dan menerobos sistem pengamanan akun WhatsApp milik seorang aktivis tanpa hak, mengambil alih kendali akun secara ilegal, dan mengirimkan pesan siaran provokatif mengatasnamakan korban.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_3"
+    ]
+  },
+  {
+    "case_id": "CASE_031",
+    "sumber_referensi": "Polres Metro Jakarta Pusat - Kasus 20 Pelaku Penipuan Aplikasi Kencan (https://www.antaranews.com/berita/4612142/polisi-tangkap-20-pelaku-penipu-online-yang-jalankan-aksi-di-apartemen)",
+    "kronologi": "Sebanyak 20 pelaku membuat akun palsu dan memalsukan identitas profil pada aplikasi kencan daring, lalu menyebarkan informasi bohong untuk menipu korban agar mentransfer uang dalam transaksi elektronik.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_1",
+      "UU_ITE_35"
+    ]
+  },
+  {
+    "case_id": "CASE_032",
+    "sumber_referensi": "Polda Kalteng - Kasus Penipuan Tiket Konser Musik (https://www.antaranews.com/berita/4377398/polisi-tangkap-pelaku-penipuan-penjualan-tiket-konser-di-kalteng)",
+    "kronologi": "Pelaku menawarkan penjualan tiket konser musik melalui media sosial dengan informasi menyesatkan dan fiktif, sehingga ribuan pembeli yang telah mentransfer uang pembayaran mengalami kerugian materiel tanpa menerima tiket.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_1"
+    ]
+  },
+  {
+    "case_id": "CASE_033",
+    "sumber_referensi": "Polda Metro Jaya - Kasus Penipuan Media Elektronik Rp1,1 Miliar (https://www.antaranews.com/berita/4261795/polda-metro-jaya-tangkap-pelaku-penipuan-hingga-miliaran-rupiah)",
+    "kronologi": "Tersangka memperdaya korban melalui pesan elektronik dengan serangkaian kebohongan dan informasi menyesatkan hingga korban menyerahkan dana sekitar Rp1,1 miliar, serta mengirimkan pesan intimidasi kepada korban.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_1",
+      "UU_ITE_29",
+      "KUHP_378"
+    ]
+  },
+  {
+    "case_id": "CASE_034",
+    "sumber_referensi": "Polresta Mataram - Kasus Penjual Online Mesin Pakan Ternak (https://www.antaranews.com/berita/4097196/polresta-mataram-ungkap-motif-penjual-online-asal-pemalang-tipu-korban)",
+    "kronologi": "Pelaku berjualan mesin pakan ternak secara daring dan menerima uang muka sebesar Rp51 juta dari pembeli, namun informasi penjualan tersebut bohong dan uangnya dipakai pelaku untuk bermain judi daring.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_1"
+    ]
+  },
+  {
+    "case_id": "CASE_035",
+    "sumber_referensi": "Bareskrim Polri - Kasus Afiliator Binomo Indra Kenz (https://www.antaranews.com/berita/2724929/polri-tetapkan-indra-kenz-sebagai-tersangka)",
+    "kronologi": "Tersangka bertindak sebagai afiliator aplikasi perdagangan opsi biner ilegal dengan menyebarkan konten promosi judi daring dan berita bohong menyesatkan yang menyebabkan para pengguna mengalami kerugian finansial besar.",
+    "ground_truth_pasal": [
+      "UU_ITE_27_2",
+      "UU_ITE_28_1"
+    ]
+  },
+  {
+    "case_id": "CASE_036",
+    "sumber_referensi": "Bareskrim Polri - Kasus Penipuan Libatkan Warga Binaan Lapas (https://www.antaranews.com/berita/2651113/polri-ungkap-perkara-ite-libatkan-warga-binaan-di-sejumlah-lapas)",
+    "kronologi": "Sindikat pelaku memalsukan dokumen dan bukti elektronik seolah-olah otentik untuk menipu korban agar menyerahkan uang secara daring melalui jaringan komunikasi elektronik.",
+    "ground_truth_pasal": [
+      "UU_ITE_35",
+      "KUHP_378"
+    ]
+  },
+  {
+    "case_id": "CASE_037",
+    "sumber_referensi": "Polda Metro Jaya - Kasus 5 Karyawan Pinjol Sebar Data Nasabah (https://www.antaranews.com/berita/2941341/lima-karyawan-pinjol-ditangkap-polisi-atas-dugaan-penyebaran-data)",
+    "kronologi": "Lima karyawan perusahaan pinjaman daring menagih utang dengan mengirimkan pesan ancaman serta menyebarkan data pribadi dan foto nasabah ke seluruh daftar kontak tanpa persetujuan.",
+    "ground_truth_pasal": [
+      "UU_ITE_27B_2",
+      "UU_ITE_29",
+      "UU_PDP_65_2"
+    ]
+  },
+  {
+    "case_id": "CASE_038",
+    "sumber_referensi": "Polda Metro Jaya - Kasus 11 Karyawan Pinjol Ilegal (https://www.antaranews.com/berita/2904785/polda-metro-jaya-tangkap-11-karyawan-pinjol-ilegal)",
+    "kronologi": "Sebelas karyawan dan manajer perusahaan pinjaman daring ilegal mengancam nasabah secara pribadi lewat pesan elektronik serta menyalahgunakan dan mengubah data elektronik milik korban tanpa hak.",
+    "ground_truth_pasal": [
+      "UU_ITE_29",
+      "UU_ITE_32_1"
+    ]
+  },
+  {
+    "case_id": "CASE_039",
+    "sumber_referensi": "Polres Jakut - Kasus Pinjol PT Jie Chu Sebar Data Pribadi (https://www.antaranews.com/berita/2676197/polisi-memperkirakan-pt-jie-chu-sebar-data-pribadi-korban-dari-ruko)",
+    "kronologi": "Kelompok penagih pinjaman daring ilegal mengakses data ponsel nasabah tanpa izin lalu melakukan pemerasan disertai ancaman penyebaran data pribadi apabila korban tidak melunasi tagihan.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_1",
+      "UU_ITE_27B_2",
+      "KUHP_368"
+    ]
+  },
+  {
+    "case_id": "CASE_040",
+    "sumber_referensi": "Polres Metro Jakarta Barat - Kasus Pinjol PT Karya Mandiri Trading (https://www.antaranews.com/berita/2519909/dua-pelaku-pinjol-ilegal-di-jakarta-barat-ditangkap-polisi)",
+    "kronologi": "Dua pelaku penagih utang pinjaman daring ilegal melakukan pemerasan dan pengancaman akan mempermalukan nasabah melalui media elektronik jika tidak segera mentransfer uang.",
+    "ground_truth_pasal": [
+      "UU_ITE_27B_2",
+      "UU_ITE_29"
+    ]
+  },
+  {
+    "case_id": "CASE_041",
+    "sumber_referensi": "Polda Jatim - Kasus 3 Penagih Pinjol Ilegal (https://www.antaranews.com/berita/2480073/polda-jatim-bekuk-tiga-penagih-dari-perusahaan-pinjol-ilegal)",
+    "kronologi": "Tiga penagih pinjaman daring ilegal memaksa nasabah membayar utang dengan ancaman pencemaran nama baik dan ancaman akan menyebarkan rahasia pribadi korban melalui pesan elektronik.",
+    "ground_truth_pasal": [
+      "UU_ITE_27B_2"
+    ]
+  },
+  {
+    "case_id": "CASE_042",
+    "sumber_referensi": "Bareskrim Polri - Kasus Bisnis Judol Targetkan Warga Indonesia (https://www.antaranews.com/berita/5506729/bareskrim-bongkar-bisnis-judol-targetkan-warga-indonesia)",
+    "kronologi": "Sindikat mengoperasikan situs web permainan taruhan daring yang menargetkan pengguna di Indonesia dengan menyediakan tautan akses dan layanan deposit perjudian elektronik.",
+    "ground_truth_pasal": [
+      "UU_ITE_27_2"
+    ]
+  },
+  {
+    "case_id": "CASE_043",
+    "sumber_referensi": "Polres Jakbar - Kasus 2 Pemuda Pengendali Situs Judol (https://www.antaranews.com/berita/5133697/polisi-ringkus-dua-pemuda-pengendali-situs-judol-di-jakbar)",
+    "kronologi": "Dua pemuda membuat kode program, membangun, dan mengoperasikan situs perjudian daring serta mendistribusikan tautannya agar dapat diakses oleh pemain melalui internet.",
+    "ground_truth_pasal": [
+      "UU_ITE_27_2"
+    ]
+  },
+  {
+    "case_id": "CASE_044",
+    "sumber_referensi": "Bareskrim Polri - Kasus Jaringan Situs Judi Online Internasional (https://www.antaranews.com/berita/5061449/bareskrim-polri-bongkar-jaringan-situs-judi-online-internasional)",
+    "kronologi": "Jaringan siber mengelola sejumlah situs perjudian daring internasional, menyebarkan konten promosi taruhan, dan memfasilitasi akses permainan judi melalui sistem elektronik.",
+    "ground_truth_pasal": [
+      "UU_ITE_27_2"
+    ]
+  },
+  {
+    "case_id": "CASE_045",
+    "sumber_referensi": "Bareskrim Polri - Kasus Jaringan Judi Online Kamboja dan China (https://www.antaranews.com/berita/4975021/bareskrim-bongkar-jaringan-judi-online-internasional-kamboja-dan-china)",
+    "kronologi": "Sindikat lintas negara menyelenggarakan layanan perjudian daring dari luar negeri yang menyediakan akses permainan taruhan elektronik bagi warga di Indonesia.",
+    "ground_truth_pasal": [
+      "UU_ITE_27_2"
+    ]
+  },
+  {
+    "case_id": "CASE_046",
+    "sumber_referensi": "Bareskrim Polri - Kasus Sindikat Judi Online 1XBET (https://www.antaranews.com/berita/4716913/polri-2-tersangka-sindikat-judi-online-1xbet-pernah-jadi-korban)",
+    "kronologi": "Tersangka bertindak sebagai agen regional situs taruhan daring 1XBET dengan membuat dapat diaksesnya platform perjudian elektronik dan mengelola rekening penampung dana taruhan.",
+    "ground_truth_pasal": [
+      "UU_ITE_27_2"
+    ]
+  },
+  {
+    "case_id": "CASE_047",
+    "sumber_referensi": "Polda Bali - Kasus 8 Selebgram Promotor Judi Daring (https://www.antaranews.com/berita/4628493/polda-bali-tangkap-delapan-selebgram-promotor-judi-daring)",
+    "kronologi": "Delapan pemengaruh media sosial secara aktif mengunggah tautan afiliasi dan mempromosikan situs web perjudian daring melalui akun Instagram pribadi demi memperoleh bayaran.",
+    "ground_truth_pasal": [
+      "UU_ITE_27_2"
+    ]
+  },
+  {
+    "case_id": "CASE_048",
+    "sumber_referensi": "Polda Kepri - Kasus Modus Baru Judi Daring (https://www.antaranews.com/berita/4557941/polda-kepri-ungkap-modus-baru-judi-daring-sasar-komunitas)",
+    "kronologi": "Pelaku mendistribusikan dan mentransmisikan informasi elektronik berisi undangan dan tautan permainan taruhan daring kepada komunitas pengguna internet.",
+    "ground_truth_pasal": [
+      "UU_ITE_27_2"
+    ]
+  },
+  {
+    "case_id": "CASE_049",
+    "sumber_referensi": "Polres Garut - Kasus Selebgram Promosi Situs Judi (https://www.antaranews.com/berita/4357234/polres-garut-tangkap-perempuan-selebgram-karena-promosikan-situs-judi)",
+    "kronologi": "Seorang selebgram membagikan unggahan cerita media sosial yang memuat tautan pendaftaran situs perjudian daring dengan imbalan komisi dari pengelola.",
+    "ground_truth_pasal": [
+      "UU_ITE_27_2"
+    ]
+  },
+  {
+    "case_id": "CASE_050",
+    "sumber_referensi": "Polres Madiun Kota - Kasus Provokasi Kerusuhan Demo DPRD (https://www.antaranews.com/berita/5097529/polres-madiun-kota-tetapkan-sembilan-tersangka-kasus-demo-gedung-dprd)",
+    "kronologi": "Para tersangka menyebarkan informasi elektronik yang memuat pemberitahuan bohong dan hasutan provokatif melalui media sosial sehingga memicu aksi kerusuhan fisik di gedung DPRD.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_3"
+    ]
+  },
+  {
+    "case_id": "CASE_051",
+    "sumber_referensi": "Bareskrim Polri - Kasus Illegal Access Platform Markets.com (https://www.antaranews.com/berita/5255069/polri-tetapkan-satu-tersangka-illegal-access-platform-trading-markets)",
+    "kronologi": "Tersangka mengakses sistem elektronik platform perdagangan daring secara tanpa hak untuk mengambil data serta memindahkan dan mengubah informasi elektronik milik perusahaan.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_2",
+      "UU_ITE_32_1"
+    ]
+  },
+  {
+    "case_id": "CASE_052",
+    "sumber_referensi": "Polda Banten - Kasus Love Scamming Modus Akun Pilot (https://www.antaranews.com/berita/4906145/polda-banten-ungkap-tersangka-kasus-love-scamming-modus-akun-pilot)",
+    "kronologi": "Pelaku membuat akun media sosial palsu menggunakan foto dan identitas seorang pilot untuk menipu korban secara emosional agar menyerahkan uang ratusan juta rupiah.",
+    "ground_truth_pasal": [
+      "UU_ITE_35",
+      "KUHP_378"
+    ]
+  },
+  {
+    "case_id": "CASE_053",
+    "sumber_referensi": "Polda Jambi - Kasus Penipuan Online Bukti Transfer Palsu (https://www.antaranews.com/berita/3700668/polda-jambi-tetapkan-tiga-tersangka-kasus-penipuan-online)",
+    "kronologi": "Tiga tersangka merekayasa tangkapan layar bukti transfer bank seolah-olah asli lalu mengirimkannya dalam transaksi daring untuk menipu penjual hingga menderita kerugian.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_1",
+      "UU_ITE_35",
+      "KUHP_378"
+    ]
+  },
+  {
+    "case_id": "CASE_054",
+    "sumber_referensi": "Putusan PN Jakarta Selatan - Kasus Ujaran Kebencian Ahmad Dhani (https://www.antaranews.com/berita/792368/ahmad-dhani-divonis-15-tahun-penjara)",
+    "kronologi": "Terdakwa mengunggah cuitan di akun Twitter publik yang berisi kata-kata menghasut dan menimbulkan rasa kebencian terhadap kelompok masyarakat tertentu berdasarkan golongan.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_2"
+    ]
+  },
+  {
+    "case_id": "CASE_055",
+    "sumber_referensi": "Putusan PN Denpasar - Kasus Ujaran Kebencian Ramdani Saputra (https://www.antaranews.com/berita/730450/penyebar-ujaran-kebencian-divonis-25-tahun-penjara)",
+    "kronologi": "Terdakwa menyebarkan unggahan bermuatan penghinaan dan ujaran kebencian berbasis suku dan agama di media sosial yang memicu permusuhan antarkelompok masyarakat.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_2"
+    ]
+  },
+  {
+    "case_id": "CASE_056",
+    "sumber_referensi": "Kasus Saracen Jasriadi (https://www.antaranews.com/berita/699225/kuasa-hukum-sebut-kasus-saracen-penuh-rekayasa)",
+    "kronologi": "Pelaku secara tanpa hak mengakses sistem elektronik dan akun media sosial orang lain dengan tujuan memperoleh dan menguasai data serta informasi elektronik milik korban.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_2"
+    ]
+  },
+  {
+    "case_id": "CASE_057",
+    "sumber_referensi": "Laporan Bank Kalsel ke Polda Kalsel - Kasus Skimming ATM (https://www.antaranews.com/berita/3034853/bank-kalsel-laporkan-dugaan-skimming-ke-polda)",
+    "kronologi": "Pelaku memasang alat penyadap pada mesin ATM untuk melakukan intersepsi data elektronik kartu debit nasabah secara tanpa hak, mengakses sistem perbankan, dan memindahkan saldo rekening.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_1",
+      "UU_ITE_31_1",
+      "UU_ITE_32_1"
+    ]
+  },
+  {
+    "case_id": "CASE_058",
+    "sumber_referensi": "Polda Metro Jaya - Kasus WNA Estonia Skimming ATM (https://www.antaranews.com/berita/2963257/polda-metro-tangkap-wna-estonia-pelaku-kejahatan-skimming)",
+    "kronologi": "Pelaku mengakses sistem perbankan melalui mesin ATM tanpa hak dan mencuri data magnetik kartu nasabah untuk membobol serta mengambil uang dari rekening korban.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_1",
+      "KUHP_362"
+    ]
+  },
+  {
+    "case_id": "CASE_059",
+    "sumber_referensi": "Polres Pasuruan Kota - Kasus 2 WNA Bulgaria Skimming ATM (https://www.antaranews.com/berita/2454241/polres-pasuruan-kota-ringkus-dua-wna-pelaku-skimming)",
+    "kronologi": "Dua pelaku secara melawan hukum mengakses sistem elektronik perbankan dengan menyalin data kartu ATM nasabah lalu menarik dana milik korban tanpa izin.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_1",
+      "KUHP_362"
+    ]
+  },
+  {
+    "case_id": "CASE_060",
+    "sumber_referensi": "Polda Metro Jaya - Kasus Skimming ATM Rp17 Miliar (https://www.antaranews.com/berita/2067250/dua-wna-diduga-terlibat-skimming-atm-dicokok-polda-metro)",
+    "kronologi": "Sindikat pelaku menyadap data kartu ATM nasabah dan memindahkan data elektronik tersebut untuk menguras saldo bank hingga mengakibatkan kerugian materiel sebesar Rp17 miliar.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_1",
+      "UU_ITE_32_1",
+      "UU_ITE_36"
+    ]
+  },
+  {
+    "case_id": "CASE_061",
+    "sumber_referensi": "Kejari Padang - Kasus 4 Tersangka Skimming Strip Magnetik (https://www.antaranews.com/berita/1992424/tersangka-kasus-skimming-terancam-hukuman-sembilan-tahun-penjara)",
+    "kronologi": "Empat tersangka mengakses sistem elektronik tanpa hak untuk memperoleh data kartu debit dan memindahkan informasi elektronik tersebut ke sistem lain milik pelaku yang tidak berhak.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_2",
+      "UU_ITE_32_2"
+    ]
+  },
+  {
+    "case_id": "CASE_062",
+    "sumber_referensi": "Polda Bali - Kasus Modifikasi Tap Cash E-Money ATM (https://www.antaranews.com/berita/1270419/polisi-ringkus-2-pelaku-skimming-bulgaria-bermodus-tap-cash-e-money)",
+    "kronologi": "Dua pelaku memasang router dan kamera tersembunyi pada mesin ATM untuk mengakses sistem perbankan secara ilegal dan mencuri data serta PIN nasabah.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_1"
+    ]
+  },
+  {
+    "case_id": "CASE_063",
+    "sumber_referensi": "Polresta Mataram - Kasus Pencurian Data Nasabah ATM (https://www.antaranews.com/berita/1212068/polisi-tetapkan-tersangka-warga-turki-pencuri-data-nasabah)",
+    "kronologi": "Pelaku tertangkap tangan mengakses mesin ATM secara melawan hukum dengan alat pembaca kartu untuk mencuri data elektronik nasabah bank milik negara.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_1"
+    ]
+  },
+  {
+    "case_id": "CASE_064",
+    "sumber_referensi": "Polda Bali - Kasus Kamera Tersembunyi ATM Kuta Utara (https://www.antaranews.com/berita/1135752/pelaku-skimming-asal-ukraina-diringkus-polda-bali)",
+    "kronologi": "Pelaku memasang kamera tersembunyi di ruang ATM untuk merekam PIN dan mengakses data elektronik transaksi perbankan nasabah secara ilegal.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_1"
+    ]
+  },
+  {
+    "case_id": "CASE_065",
+    "sumber_referensi": "Polres Mataram - Kasus Pembobol Data Nasabah Luar Negeri (https://www.antaranews.com/berita/1048584/penyidik-telusuri-aksi-tersangka-pembobol-data-nasabah-di-mataram)",
+    "kronologi": "Tersangka memiliki perangkat keras khusus untuk memfasilitasi kejahatan skimming, menerobos sistem pengamanan perbankan, serta memindahkan data nasabah ke sistem elektronik yang tidak berhak.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_3",
+      "UU_ITE_32_2",
+      "UU_ITE_34_1"
+    ]
+  },
+  {
+    "case_id": "CASE_066",
+    "sumber_referensi": "Putusan PN Jakarta Selatan - Kasus Agus Nurpatria (https://www.antaranews.com/berita/3415587/agus-nurpatria-divonis-2-tahun-penjara-terkait-kasus-brigadir-j)",
+    "kronologi": "Terdakwa memerintahkan pengamanan dan penghilangan unit perekam CCTV elektronik di sekitar lokasi kejadian perkara sehingga data rekaman hilang dan sistem pengawasan terganggu.",
+    "ground_truth_pasal": [
+      "UU_ITE_32_1",
+      "UU_ITE_33"
+    ]
+  },
+  {
+    "case_id": "CASE_067",
+    "sumber_referensi": "Putusan PN Jakarta Selatan - Kasus Arif Rachman Arifin (https://www.antaranews.com/berita/3409974/arif-rachman-divonis-10-bulan)",
+    "kronologi": "Terdakwa mematahkan dan merusak laptop penyimpan salinan file rekaman CCTV elektronik penyidikan sehingga informasi elektronik tersebut hilang dan tidak dapat diakses.",
+    "ground_truth_pasal": [
+      "UU_ITE_32_1",
+      "UU_ITE_33"
+    ]
+  },
+  {
+    "case_id": "CASE_068",
+    "sumber_referensi": "Putusan PN Jakarta Utara - Kasus Podcast Kanal Anak Bangsa (https://www.antaranews.com/berita/5261989/jpu-tuntut-pemilik-podcast-kanal-anak-bangsa-satu-tahun-penjara)",
+    "kronologi": "Pemilik kanal YouTube menyiarkan konten video siniar yang menuduhkan suatu hal dan menyerang kehormatan serta nama baik seseorang agar diketahui umum melalui media elektronik.",
+    "ground_truth_pasal": [
+      "UU_ITE_27A"
+    ]
+  },
+  {
+    "case_id": "CASE_069",
+    "sumber_referensi": "Putusan PN Surabaya - Kasus Prostitusi Daring Vanessa Angel (https://www.antaranews.com/berita/916896/vanessa-angel-dituntut-6-bulan-penjara)",
+    "kronologi": "Terdakwa mengirimkan foto dan pesan percakapan elektronik bermuatan melanggar kesusilaan melalui jaringan komunikasi digital yang kemudian tersebar secara elektronik.",
+    "ground_truth_pasal": [
+      "UU_ITE_27_1"
+    ]
+  },
+  {
+    "case_id": "CASE_070",
+    "sumber_referensi": "Putusan PN Jakarta Selatan - Kasus Ruslan Buton (https://www.antaranews.com/berita/1592638/pn-jaksel-gelar-sidang-ruslan-buton-jilid-ii-dan-djoko-tjandra)",
+    "kronologi": "Terdakwa menyebarkan rekaman pernyataan melalui media sosial yang dinilai mengandung hasutan dan menimbulkan rasa kebencian terhadap kelompok tertentu di masyarakat.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_2"
+    ]
+  },
+  {
+    "case_id": "CASE_071",
+    "sumber_referensi": "Polda Metro Jaya - Kasus Pembobolan Rekening Nasabah BTPN Rp2 Miliar (https://www.antaranews.com/berita/2456089/polisi-ungkap-pembobolan-rekening-nasabah-btpn-senilai-rp2-miliar)",
+    "kronologi": "Pelaku mengambil alih akses akun perbankan 14 nasabah secara ilegal, memalsukan data verifikasi seolah-olah pemilik rekening yang sah, dan memindahkan saldo Rp2 miliar.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_1",
+      "UU_ITE_32_1",
+      "UU_ITE_35"
+    ]
+  },
+  {
+    "case_id": "CASE_072",
+    "sumber_referensi": "Polri - Kasus 31 WNA Scamming Rp67 Miliar di Pontianak (https://www.antaranews.com/berita/5889767/polisi-tetapkan-31-wna-tersangka-scam-rp67-miliar-di-pontianak)",
+    "kronologi": "Sebanyak 31 pelaku menjalankan sindikat penipuan daring internasional dari rumah toko dengan tipu muslihat investasi fiktif yang mengakibatkan kerugian korban mencapai Rp67 miliar.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_1",
+      "KUHP_378"
+    ]
+  },
+  {
+    "case_id": "CASE_073",
+    "sumber_referensi": "Bareskrim Polri - Kasus Pembobolan Rekening Dormant Rp204 Miliar (https://www.antaranews.com/berita/5133189/polri-bongkar-kasus-pembobolan-rekening-dormant-bank-senilai-rp204-m)",
+    "kronologi": "Oknum kepala cabang bank bersama sindikat eksternal menyalahgunakan wewenang untuk memindahkan dana nasabah di rekening pasif secara melawan hukum ke rekening lain.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_1",
+      "UU_ITE_32_2",
+      "KUHP_372"
+    ]
+  },
+  {
+    "case_id": "CASE_074",
+    "sumber_referensi": "Bareskrim Polri - Kasus Love Scamming Jaringan Internasional (https://www.antaranews.com/berita/3924219/polri-ungkap-kejahatan-love-scaming-jaringan-internasional)",
+    "kronologi": "Sebanyak 21 pelaku menjalankan penipuan daring bermodus asmara dengan mengirimkan konten bermuatan kesusilaan untuk memikat korban agar mentransfer uang secara elektronik.",
+    "ground_truth_pasal": [
+      "UU_ITE_27_1",
+      "KUHP_378"
+    ]
+  },
+  {
+    "case_id": "CASE_075",
+    "sumber_referensi": "Putusan PN Jakarta Pusat - Kasus Fitnah Adam Deni (https://www.antaranews.com/berita/4136211/adam-deni-divonis-6-bulan-penjara-usai-terbukti-fitnah-ahmad-sahroni)",
+    "kronologi": "Terdakwa mengunggah dokumen pembelian sepeda milik korban ke media sosial tanpa hak yang mengakibatkan dokumen elektronik bersifat rahasia menjadi terbuka untuk publik, disertai tuduhan pencemaran nama baik.",
+    "ground_truth_pasal": [
+      "UU_ITE_32_3",
+      "UU_ITE_27A"
+    ]
+  },
+  {
+    "case_id": "CASE_076",
+    "sumber_referensi": "Simulasi pola putusan pemerasan ancaman kekerasan via pesan elektronik",
+    "kronologi": "Pelaku mengirimkan pesan WhatsApp berisi ancaman pemukulan dan kekerasan fisik kepada korban apabila korban tidak segera menyerahkan uang tunai sebesar Rp15.000.000.",
+    "ground_truth_pasal": [
+      "UU_ITE_27B_1",
+      "KUHP_368"
+    ]
+  },
+  {
+    "case_id": "CASE_077",
+    "sumber_referensi": "Simulasi pola putusan pemerasan penghapusan utang via media elektronik",
+    "kronologi": "Terdakwa mengancam akan menyebarkan video pribadi korban ke tempat kerja kecuali korban menandatangani surat elektronik penghapusan piutang senilai Rp50.000.000.",
+    "ground_truth_pasal": [
+      "UU_ITE_27B_2"
+    ]
+  },
+  {
+    "case_id": "CASE_078",
+    "sumber_referensi": "Simulasi pola putusan penyadapan ilegal komunikasi email perusahaan",
+    "kronologi": "Mantan konsultan IT memasang perangkat lunak penyadap pada server email internal perusahaan untuk merekam dan membaca seluruh transmisi surat elektronik rahasia direksi tanpa izin.",
+    "ground_truth_pasal": [
+      "UU_ITE_31_1",
+      "UU_ITE_31_2"
+    ]
+  },
+  {
+    "case_id": "CASE_079",
+    "sumber_referensi": "Simulasi pola putusan intersepsi pesan pribadi jaringan Wi-Fi",
+    "kronologi": "Pelaku melakukan serangan man-in-the-middle pada jaringan nirkabel kantor untuk menyadap transmisi dokumen elektronik non-publik milik karyawan secara melawan hukum.",
+    "ground_truth_pasal": [
+      "UU_ITE_31_2"
+    ]
+  },
+  {
+    "case_id": "CASE_080",
+    "sumber_referensi": "Simulasi pola putusan penyebaran database pelanggan rahasia ke forum gelap",
+    "kronologi": "Oknum staf TI menyalin dan memindahkan basis data rahasia pelanggan dari server kantor ke penyimpanan eksternal, lalu membocorkannya ke forum publik sehingga dapat diakses siapa saja.",
+    "ground_truth_pasal": [
+      "UU_ITE_32_2",
+      "UU_ITE_32_3"
+    ]
+  },
+  {
+    "case_id": "CASE_081",
+    "sumber_referensi": "Simulasi pola putusan serangan DDoS melumpuhkan situs layanan publik",
+    "kronologi": "Pelaku melancarkan serangan banjir trafik DDoS terhadap peladen portal layanan publik daerah sehingga sistem elektronik lumpuh total dan tidak dapat beroperasi sebagaimana mestinya.",
+    "ground_truth_pasal": [
+      "UU_ITE_33"
+    ]
+  },
+  {
+    "case_id": "CASE_082",
+    "sumber_referensi": "Simulasi pola putusan jual beli tools peretasan dan kredensial curian",
+    "kronologi": "Pelaku memproduksi dan menjual skrip eksploitasi otomatis serta daftar sandi lewat akun perbankan di kanal Telegram khusus untuk memfasilitasi pembobolan sistem elektronik.",
+    "ground_truth_pasal": [
+      "UU_ITE_34_1"
+    ]
+  },
+  {
+    "case_id": "CASE_083",
+    "sumber_referensi": "Simulasi pola putusan pemberatan kerugian materiel akibat peretasan sistem kasir",
+    "kronologi": "Pelaku menerobos sistem pengamanan kasir toko ritel dan mengubah catatan transaksi elektronik secara melawan hukum sehingga perusahaan menderita kerugian materiel Rp850.000.000.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_3",
+      "UU_ITE_32_1",
+      "UU_ITE_36"
+    ]
+  },
+  {
+    "case_id": "CASE_084",
+    "sumber_referensi": "Simulasi pola putusan hoaks bencana alam memicu kepanikan dan kerusuhan",
+    "kronologi": "Pelaku menyebarkan video rekayasa dan berita bohong mengenai jebolnya bendungan kota yang diketahui tidak benar, sehingga memicu kepanikan massal dan kerusuhan di pusat kota.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_3"
+    ]
+  },
+  {
+    "case_id": "CASE_085",
+    "sumber_referensi": "Simulasi pola putusan scraping ilegal data NIK dan nomor telepon untuk dijual",
+    "kronologi": "Pelaku secara melawan hukum mengumpulkan dan melakukan scraping ribuan data pribadi berupa NIK, alamat, dan nomor telepon warga dari portal tidak terproteksi untuk dijual ke pihak ketiga demi keuntungan.",
+    "ground_truth_pasal": [
+      "UU_PDP_65_1"
+    ]
+  },
+  {
+    "case_id": "CASE_086",
+    "sumber_referensi": "Simulasi pola putusan pengungkapan rekam medis dan KTP pasien di media sosial",
+    "kronologi": "Seorang pegawai klinik mengunggah foto KTP dan dokumen rekam medis pribadi seorang pasien ke grup media sosial tanpa persetujuan pemilik data.",
+    "ground_truth_pasal": [
+      "UU_PDP_65_2"
+    ]
+  },
+  {
+    "case_id": "CASE_087",
+    "sumber_referensi": "Simulasi pola putusan penggunaan data pribadi nasabah untuk buka rekening fiktif",
+    "kronologi": "Tersangka menggunakan salinan KTP dan data biometrik milik warga yang bukan miliknya untuk mendaftarkan puluhan rekening dompet digital tanpa sepengetahuan pemilik data.",
+    "ground_truth_pasal": [
+      "UU_PDP_65_3"
+    ]
+  },
+  {
+    "case_id": "CASE_088",
+    "sumber_referensi": "Simulasi pola putusan pembuatan KTP digital palsu untuk lolos verifikasi KYC",
+    "kronologi": "Pelaku membuat dan memalsukan file gambar KTP elektronik dengan menyunting foto serta nomor induk kependudukan fiktif agar lolos verifikasi akun pinjaman demi keuntungan finansial.",
+    "ground_truth_pasal": [
+      "UU_PDP_66",
+      "UU_ITE_35"
+    ]
+  },
+  {
+    "case_id": "CASE_089",
+    "sumber_referensi": "Simulasi pola putusan penggelapan dana titipan reseller marketplace",
+    "kronologi": "Admin toko daring menerima pembayaran titipan penjualan produk milik mitra senilai Rp120.000.000 yang berada dalam penguasaannya, namun menguasai dan menggunakan uang tersebut untuk keperluan pribadi.",
+    "ground_truth_pasal": [
+      "KUHP_372"
+    ]
+  },
+  {
+    "case_id": "CASE_090",
+    "sumber_referensi": "Simulasi pola putusan pencurian saldo dompet digital lewat pengambilalihan SIM",
+    "kronologi": "Pelaku mengambil alih nomor ponsel korban tanpa izin untuk membobol akun dompet digital dan mengambil seluruh saldo uang milik korban secara melawan hukum.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_1",
+      "KUHP_362"
+    ]
+  },
+  {
+    "case_id": "CASE_091",
+    "sumber_referensi": "Simulasi pola putusan penipuan preorder gadget di media sosial",
+    "kronologi": "Pelaku membuka penawaran preorder laptop harga promo di Instagram dengan informasi menyesatkan. Setelah puluhan pembeli mentransfer uang, akun media sosial ditutup dan barang tidak pernah dikirim.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_1",
+      "KUHP_378"
+    ]
+  },
+  {
+    "case_id": "CASE_092",
+    "sumber_referensi": "Simulasi pola putusan distribusi konten asusila berbayar via grup tertutup",
+    "kronologi": "Pelaku mengelola kanal Telegram berbayar yang secara rutin menyiarkan dan mendistribusikan ribuan video bermuatan melanggar kesusilaan kepada ratusan pelanggan daring.",
+    "ground_truth_pasal": [
+      "UU_ITE_27_1"
+    ]
+  },
+  {
+    "case_id": "CASE_093",
+    "sumber_referensi": "Simulasi pola putusan tuduhan korupsi fiktif terhadap pengusaha di Facebook",
+    "kronologi": "Pelaku mengunggah status terbuka di Facebook yang menuduh seorang pengusaha lokal menggelapkan dana proyek tanpa bukti dengan tujuan menjatuhkan kehormatan dan nama baik korban di depan umum.",
+    "ground_truth_pasal": [
+      "UU_ITE_27A"
+    ]
+  },
+  {
+    "case_id": "CASE_094",
+    "sumber_referensi": "Simulasi pola putusan pengiriman pesan ancaman pembunuhan melalui DM Instagram",
+    "kronologi": "Terdakwa mengirimkan serangkaian pesan langsung melalui Instagram berisi ancaman pembunuhan dan foto senjata tajam yang ditujukan secara pribadi untuk menakut-nakuti korban.",
+    "ground_truth_pasal": [
+      "UU_ITE_29"
+    ]
+  },
+  {
+    "case_id": "CASE_095",
+    "sumber_referensi": "Simulasi pola putusan peretasan database kepegawaian untuk mencuri data gaji",
+    "kronologi": "Pelaku mengeksploitasi celah SQL injection pada portal web instansi guna menerobos sistem pengamanan dan mengunduh seluruh dokumen elektronik daftar gaji pegawai tanpa hak.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_2",
+      "UU_ITE_30_3"
+    ]
+  },
+  {
+    "case_id": "CASE_096",
+    "sumber_referensi": "Simulasi pola putusan ransomware mengenkripsi server rumah sakit",
+    "kronologi": "Pelaku menyusup ke jaringan rumah sakit, mengenkripsi dan mengubah file rekam medis elektronik sehingga tidak dapat diakses, serta melumpuhkan sistem pelayanan elektronik rumah sakit.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_1",
+      "UU_ITE_32_1",
+      "UU_ITE_33"
+    ]
+  },
+  {
+    "case_id": "CASE_097",
+    "sumber_referensi": "Simulasi pola putusan pemalsuan surat keterangan kerja PDF untuk kredit",
+    "kronologi": "Pelaku menyunting dokumen PDF surat keterangan kerja dan slip gaji perusahaan dengan mengubah nama serta nominal penghasilan agar dianggap sebagai dokumen otentik saat pengajuan kredit daring.",
+    "ground_truth_pasal": [
+      "UU_ITE_35"
+    ]
+  },
+  {
+    "case_id": "CASE_098",
+    "sumber_referensi": "Simulasi pola putusan ujaran kebencian terhadap penyandang disabilitas dan etnis",
+    "kronologi": "Pelaku menyebarkan video pendek di TikTok yang menghasut dan mengajak warganet memusuhi kelompok masyarakat tertentu berdasarkan latar belakang etnis dan disabilitas fisik.",
+    "ground_truth_pasal": [
+      "UU_ITE_28_2"
+    ]
+  },
+  {
+    "case_id": "CASE_099",
+    "sumber_referensi": "Simulasi pola putusan pemerasan ancaman kekerasan lewat siaran pesan elektronik",
+    "kronologi": "Terdakwa memaksa pemilik usaha menyerahkan uang keamanan bulanan dengan mengirimkan pesan elektronik berisi ancaman kekerasan apabila permintaan tidak dipenuhi.",
+    "ground_truth_pasal": [
+      "UU_ITE_27B_1",
+      "UU_ITE_29"
+    ]
+  },
+  {
+    "case_id": "CASE_100",
+    "sumber_referensi": "Simulasi pola putusan kebocoran data pribadi dan akses ilegal aplikasi internal",
+    "kronologi": "Mantan karyawan menggunakan kredensial akses lama tanpa hak untuk masuk ke sistem internal, mengambil data pribadi pelanggan, dan mengungkapkannya secara terbuka di media sosial.",
+    "ground_truth_pasal": [
+      "UU_ITE_30_1",
+      "UU_ITE_30_2",
+      "UU_PDP_65_2"
+    ]
+  }
+]

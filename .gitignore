@@ -1,0 +1,18 @@
+# Paper & dokumen tugas akhir
+paper/
+
+# Virtual environment & cache Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Bobot model besar & artefak indeks (dapat diunduh/dibangun ulang via scripts/)
+models/
+
+# Log & file sistem
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
