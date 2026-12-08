@@ -166,6 +166,12 @@ def ngrams(text: str, n: int = 3) -> set[tuple[str, ...]]:
     return set(zip(*(toks[i:] for i in range(n)))) if len(toks) >= n else set()
 
 
+def antara_id(url: str) -> str | None:
+    """Mengambil ID numerik artikel AntaraNews dari URL."""
+    m = re.search(r"antaranews\.com/berita/(\d+)", url or "")
+    return m.group(1) if m else None
+
+
 def jaccard(a: set, b: set) -> float:
     return (len(a & b) / len(a | b)) if a and b else 0.0
 
@@ -182,21 +188,48 @@ def main():
     valid_ids = {c["id_pasal"] for c in corpus}
 
     existing_urls = {r.get("sumber", "") for r in ft if r.get("sumber")}
+    existing_antara_ids = {aid for u in existing_urls if (aid := antara_id(u))}
+    test_antara_ids = {aid for c in test if (aid := antara_id(c.get("sumber_referensi", "")))}
     test_ng = [ngrams(c["kronologi"]) for c in test]
     ft_ng = [ngrams(r["query"]) for r in ft]
+    ft_4ng = [(r["perkara_id"], ngrams((r.get("teks_asli") or "")[:1500] + " " + r["query"], n=4)) for r in ft if r["jenis"] == "berita"]
 
     case_action_pat = re.compile(r"\b(tersangka|terdakwa|ditangkap|diamankan|ditahan|ditetapkan|divonis|pelaku)\b", re.I)
     charge_pat = re.compile(r"\b(dijerat|disangkakan|didakwa|dikenakan|terancam|melanggar)\b", re.I)
-    roundup_pat = re.compile(r"\b(kriminal sepekan|sepekan|terpopuler|kilas|rangkuman|sejumlah peristiwa|berita pilihan)\b", re.I)
+    roundup_pat = re.compile(
+        r"(kriminal[- ]kemarin|kriminal[- ]sepekan|\bsepekan\b|\bterpopuler\b|\bkilas\b|\brangkuman\b|sejumlah\s+peristiwa|berita\s+pilihan)",
+        re.I,
+    )
+    non_krono_pat = re.compile(
+        r"\b(imbauan|literasi|pentingnya|jangan\s+coba|respons|tanggapi|minta\s+polisi|"
+        r"apresiasi|harap\s+polisi|keberatan|pakar|pengamat|akademisi|kuasa\s+hukum|"
+        r"anggota\s+dpr|komisi\s+[i1-9]+|kompolnas|kpu\s+harus|rekomendasikan|"
+        r"bisa\s+diselesaikan\s+lewat\s+ptun|masih\s+berstatus\s+anggota)\b",
+        re.I,
+    )
+    test_perkara_pat = re.compile(
+        r"\b(brigadir\s*j|ferdy\s*sambo|putri\s*candrawathi|agus\s*nurpatria|chuck\s*putranto|"
+        r"arif\s*rachman|hendra\s*kurniawan|baiquni\s*wibowo|irfan\s*widyanto|"
+        r"rekening\s*dormant|204\s*miliar|hotel\s*aruss|1xbet|kamboja\s*dan\s*china|"
+        r"pengendali\s*situs\s*judol\s*di\s*jakbar|indra\s*kenz|doni\s*salmanan|"
+        r"love\s*scam(?:m)?ing?\s*jaringan\s*internasional)\b",
+        re.I,
+    )
 
     seen_urls = set(existing_urls)
     candidate_urls = []
     for q in DEFAULT_QUERIES:
         links = get_search_links(q, max_pages=args.pages)
         for u in links:
-            if u not in seen_urls:
-                seen_urls.add(u)
-                candidate_urls.append(u)
+            aid = antara_id(u)
+            if u in seen_urls or (aid and (aid in existing_antara_ids or aid in test_antara_ids)):
+                continue
+            if roundup_pat.search(u):
+                continue
+            seen_urls.add(u)
+            if aid:
+                existing_antara_ids.add(aid)
+            candidate_urls.append(u)
 
     print(f"Tautan baru ditemukan: {len(candidate_urls)}")
 
@@ -210,10 +243,14 @@ def main():
         if not art:
             rejected["fetch_or_short"] += 1
             continue
-        if roundup_pat.search(art["title"]) or roundup_pat.search(art["teks_asli"][:400]):
+        slug = url.split("/")[-1].replace("-", " ") if "/" in url else ""
+        if roundup_pat.search(url) or roundup_pat.search(art["title"]) or roundup_pat.search(art["teks_asli"][:400]):
             rejected["roundup"] += 1
             continue
         txt = art["teks_asli"]
+        if test_perkara_pat.search(txt + " " + slug):
+            rejected["same_perkara_as_test"] += 1
+            continue
         if not (case_action_pat.search(txt) and charge_pat.search(txt)):
             rejected["not_criminal_case"] += 1
             continue
@@ -222,8 +259,8 @@ def main():
             rejected["no_strict_pasal"] += 1
             continue
         query = build_clean_query(txt)
-        if len(query) < 100:
-            rejected["short_query"] += 1
+        if len(query) < 100 or non_krono_pat.search(slug) or non_krono_pat.search(query):
+            rejected["non_kronologi_or_short"] += 1
             continue
         q_ng = ngrams(query)
         t_ng = ngrams(txt[:800])
@@ -235,10 +272,22 @@ def main():
             continue
         ft_ng.append(q_ng)
 
+        # Beri perkara_id yang sama jika 4-gram teks mirip dengan perkara yang sudah ada
+        art_4ng = ngrams(txt[:1500] + " " + query, n=4)
+        matched_pid = None
+        for pid_existing, ng_existing in ft_4ng:
+            if jaccard(art_4ng, ng_existing) >= 0.10:
+                matched_pid = pid_existing
+                break
+        if matched_pid is None:
+            max_p += 1
+            matched_pid = f"PRK_R{max_p:03d}"
+        ft_4ng.append((matched_pid, art_4ng))
+
         idx = len(new_rows) + 1
         new_rows.append({
             "case_id": f"TRN_R{max_r + idx:03d}",
-            "perkara_id": f"PRK_R{max_p + idx:03d}",
+            "perkara_id": matched_pid,
             "query": query,
             "id_pasal": pasals,
             "sumber": url,
