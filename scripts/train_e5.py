@@ -10,8 +10,6 @@ import time
 from pathlib import Path
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
-os.environ.setdefault("HF_HUB_OFFLINE", "1")
-os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import matplotlib
@@ -24,7 +22,7 @@ from sentence_transformers import SentenceTransformer
 from torch.utils.data import DataLoader
 from transformers import AutoModel, AutoTokenizer, get_linear_schedule_with_warmup
 
-from src.config import CASES_PATH, CORPUS_PATH, DATA_DIR, E5_LOCAL_DIR, MODELS_DIR, RESULTS_DIR
+from src.config import CASES_PATH, CORPUS_PATH, DATA_DIR, E5_LOCAL_DIR, E5_MODEL_NAME, MODELS_DIR, RESULTS_DIR
 from src.data_loader import build_passages, load_data
 from src.metrics import compute_metrics
 from src.models import BM25Retriever, DenseE5Retriever, TFIDFRetriever
@@ -134,6 +132,13 @@ def make_5_folds_per_perkara(rows: list, seed: int = 42) -> list:
     return folds
 
 
+def resolve_base_e5_source() -> tuple[str, bool]:
+    """Gunakan direktori lokal jika tersedia, jika tidak unduh dari Hugging Face Hub."""
+    if E5_LOCAL_DIR.exists():
+        return str(E5_LOCAL_DIR), True
+    return E5_MODEL_NAME, False
+
+
 def train_one_run(
     train_rows: list,
     val_rows: list,
@@ -146,8 +151,9 @@ def train_one_run(
     save_dir: Path = None,
 ):
     set_seed(seed)
-    tokenizer = AutoTokenizer.from_pretrained(str(E5_LOCAL_DIR), local_files_only=True)
-    model = AutoModel.from_pretrained(str(E5_LOCAL_DIR), local_files_only=True, use_kernels=False).to(device)
+    model_source, local_only = resolve_base_e5_source()
+    tokenizer = AutoTokenizer.from_pretrained(model_source, local_files_only=local_only)
+    model = AutoModel.from_pretrained(model_source, local_files_only=local_only, use_kernels=False).to(device)
     # Bekukan tabel embedding kosakata (192M param) agar AdamW muat di VRAM 4GB tanpa swap RAM
     for param in model.embeddings.parameters():
         param.requires_grad = False
@@ -310,7 +316,8 @@ def main():
 
         bm25 = BM25Retriever(pasal_only_texts)
         tfidf = TFIDFRetriever(pasal_only_texts)
-        e5_base = SentenceTransformer(str(E5_LOCAL_DIR), device=device, local_files_only=True)
+        model_source, local_only = resolve_base_e5_source()
+        e5_base = SentenceTransformer(model_source, device=device, local_files_only=local_only)
         dense_base = DenseE5Retriever(e5_base, pasal_only_texts)
 
         def eval_non_ft(subset, name):
