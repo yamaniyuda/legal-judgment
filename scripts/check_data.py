@@ -75,10 +75,13 @@ def main():
     with open(CASES_PATH, "r", encoding="utf-8") as f:
         test_cases = json.load(f)
 
-    # 1. Validasi split & duplikat internal
+    # 1. Validasi split per perkara_id & duplikat internal
     tr_ids = {r["case_id"] for r in train_rows}
     va_ids = {r["case_id"] for r in val_rows}
-    print(f"Case overlap train vs val: {len(tr_ids & va_ids)}")
+    tr_prk = {r["perkara_id"] for r in train_rows if "perkara_id" in r}
+    va_prk = {r["perkara_id"] for r in val_rows if "perkara_id" in r}
+    print(f"Case overlap train vs val   : {len(tr_ids & va_ids)}")
+    print(f"Perkara overlap train vs val: {len(tr_prk & va_prk)}")
     print(f"Val jenis counts: {dict(Counter(r['jenis'] for r in val_rows))}")
 
     tr_q = [r["query"].strip().lower() for r in train_rows]
