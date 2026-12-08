@@ -1,5 +1,5 @@
 # Paper & dokumen tugas akhir
-paper/
+/paper/
 
 # Virtual environment & cache Python
 .venv/
@@ -7,8 +7,8 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Bobot model besar & artefak indeks (dapat diunduh/dibangun ulang via scripts/)
-models/
+# Bobot model besar & artefak indeks di root (bukan src/models/)
+/models/
 
 # Log & file sistem
 *.log
